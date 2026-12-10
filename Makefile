@@ -15,8 +15,13 @@ KIND_CLUSTER ?= kind-multinodes
 # (see CONTRIBUTING.md) to change the Docker image tag built/pushed below
 # and the value `make helm-sync-version` writes into the Helm chart's
 # appVersion.
+# scripts/version.sh validates it (X.Y.Z): a missing or invalid VERSION file
+# stops make instead of silently building version 0.0.0.
 VERSION_FILE := VERSION
-APP_VERSION := $(shell cat $(VERSION_FILE) 2>/dev/null || echo 0.0.0)
+APP_VERSION := $(shell scripts/version.sh get)
+ifeq ($(strip $(APP_VERSION)),)
+$(error Invalid or missing $(VERSION_FILE) file. See scripts/version.sh)
+endif
 ## Tag of the Docker image (APP_VERSION is read from the VERSION file)
 DOCKER_TAG ?= $(APP_VERSION)
 ## Platforms of the multi-arch image
@@ -78,6 +83,24 @@ check-deps: ## Check that every required tool (base packages, mise-pinned toolch
 install-deps: ## Install base packages, mise, and the toolchain pinned in mise.toml (Docker is installed separately)
 	@scripts/deps.sh install
 
+##@ Version (single source of truth: the VERSION file)
+
+.PHONY: version
+version: ## Print the app version (VERSION file)
+	@echo $(APP_VERSION)
+
+## New app version for set-version (X.Y.Z, without the "v" prefix)
+NEW_VERSION ?=
+
+.PHONY: set-version
+set-version: ## Write NEW_VERSION in the VERSION file and the Helm chart's appVersion
+	@test -n "$(NEW_VERSION)" || { echo "[ERROR] Usage: make set-version NEW_VERSION=X.Y.Z"; exit 1; }
+	@scripts/version.sh set $(NEW_VERSION)
+
+.PHONY: check-version
+check-version: ## Check that the Helm chart's appVersion, image.tag and CHANGELOG.md match the VERSION file
+	@scripts/version.sh check
+
 ##@ Build and run locally
 
 .PHONY: run
@@ -121,7 +144,7 @@ tidy: ## Tidy go.mod/go.sum
 	$(RUN) go -C $(APP_DIR) mod tidy
 
 .PHONY: check
-check: fmt-check vet lint test ## Run formatting, vet, lint, and tests
+check: check-version fmt-check vet lint test ## Run the version check, formatting, vet, lint, and tests
 
 ##@ Docker Compose
 
@@ -200,17 +223,25 @@ docker-push: docker-buildx-setup helm-sync-version ## Build and push a multi-arc
 
 .PHONY: helm-sync-version
 helm-sync-version: ## Write the VERSION file's version into the Helm chart's appVersion (helm/my-world-cup-app/Chart.yaml)
-	@sed -i.bak "s/^appVersion:.*/appVersion: \"$(APP_VERSION)\"/" $(CHART_DIR)/Chart.yaml && rm -f $(CHART_DIR)/Chart.yaml.bak
-	@echo "$(CHART_DIR)/Chart.yaml appVersion set to $(APP_VERSION)"
+	@scripts/version.sh sync-chart
 
 .PHONY: helm-lint
-helm-lint: ## Lint the Helm chart (Helm 4)
+helm-lint: check-version ## Check the version, then lint the Helm chart (Helm 4)
 	$(RUN) helm lint $(CHART_DIR)
 	$(RUN) helm lint $(CHART_DIR) --set ingress.enabled=true --set autoscaling.enabled=true
 
 .PHONY: helm-template
 helm-template: ## Render the Helm chart locally, including the optional ingress/HPA templates
 	$(RUN) helm template $(APP_NAME) $(CHART_DIR) --set ingress.enabled=true --set autoscaling.enabled=true
+
+# The rendered image must be "<repository>:<VERSION>" (image.tag defaults to appVersion).
+.PHONY: helm-test
+helm-test: check-version ## Render the Helm chart and check that the image tag is the VERSION file's version
+	@image="$$($(RUN) helm template $(APP_NAME) $(CHART_DIR) | awk '$$1 == "image:" { gsub(/"/, "", $$2); print $$2; exit }')"; \
+	if [ "$$image" != "$(APP_NAME):$(APP_VERSION)" ]; then \
+	  echo "[ERROR] rendered image is '$$image', expected '$(APP_NAME):$(APP_VERSION)'"; exit 1; \
+	fi; \
+	echo "[OK] rendered image: $$image"
 
 .PHONY: helm-docs
 helm-docs: helm-sync-version ## Sync appVersion from VERSION, then regenerate the Helm chart README (helm/*/README.md) via helm-docs

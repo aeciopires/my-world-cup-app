@@ -1,22 +1,24 @@
 <!-- TOC -->
 
 - [Changelog](#changelog)
-  - [1.5.0 - 2026-12-10](#150---2026-12-10)
+  - [Unreleased](#unreleased)
     - [Changed](#changed)
+  - [1.5.0 - 2026-12-10](#150---2026-12-10)
+    - [Changed](#changed-1)
   - [1.4.0 - 2026-11-16](#140---2026-11-16)
     - [Added](#added)
-    - [Changed](#changed-1)
+    - [Changed](#changed-2)
     - [Fixed](#fixed)
   - [1.3.0 - 2026-07-11](#130---2026-07-11)
     - [Added](#added-1)
-    - [Changed](#changed-2)
+    - [Changed](#changed-3)
   - [1.2.0 - 2026-07-06](#120---2026-07-06)
     - [Added](#added-2)
-    - [Changed](#changed-3)
+    - [Changed](#changed-4)
     - [Fixed](#fixed-1)
   - [1.1.0 - 2026-07-05](#110---2026-07-05)
     - [Added](#added-3)
-    - [Changed](#changed-4)
+    - [Changed](#changed-5)
     - [Fixed](#fixed-2)
   - [1.0.0 - 2026-06-30](#100---2026-06-30)
     - [Added](#added-4)
@@ -29,6 +31,12 @@
 All notable changes to this project are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+
+## Unreleased
+
+### Changed
+
+- `scripts/version.sh` validates the root `VERSION` file: a missing or invalid file now stops `make` instead of building version `0.0.0`. New targets `make version`, `make set-version NEW_VERSION=X.Y.Z`, `make check-version` and `make helm-test`; `make check` and `make helm-lint` fail if the Helm chart's `appVersion`, an empty `image.tag` or this changelog disagree with `VERSION`. No new image: the app itself did not change.
 
 ## 1.5.0 - 2026-12-10
 

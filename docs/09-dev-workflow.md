@@ -33,7 +33,7 @@ flowchart LR
 | `make lint` | `golangci-lint` with ~15 linters, including **`modernize`** (flags old-style Go that has a newer idiom) and **`gosec`** (security) |
 | `make test` | All unit and integration tests |
 | `make test-coverage` | Tests + which lines they exercise |
-| `make check` | All of the above (except coverage) — **run this before every commit** |
+| `make check` | The version check (`make check-version`) and all of the above (except coverage) — **run this before every commit** |
 
 ## Kinds of tests
 

@@ -131,6 +131,19 @@ Chart settings are in `helm/my-world-cup-app/values.yaml`; every option is docum
 
 ## Versions
 
-The root `VERSION` file holds the app version (e.g. `1.4.0`). It's used as the Docker image tag and copied into the chart's `appVersion` by `make helm-sync-version`. See [CONTRIBUTING.md](../CONTRIBUTING.md) for when to bump it.
+The root `VERSION` file holds the app version (e.g. `1.4.0`). It's the **single source of truth**: it's used as the Docker image tag and copied into the chart's `appVersion` by `make helm-sync-version`.
+
+> **Analogy – the price tag of a shop.** The price is written once, in the system of the shop. The shelf label, the receipt and the website read it from there. Nobody writes the price by hand in each place, so they never disagree.
+
+```mermaid
+flowchart TD
+    V["VERSION<br/>(X.Y.Z)"] --> M["Makefile<br/>binary -ldflags, Docker image tag"]
+    M --> D["Dockerfile<br/>label org.opencontainers.image.version"]
+    M --> C["docker-compose.yml<br/>APP_VERSION (make docker-up)"]
+    V -- "make set-version / helm-sync-version" --> H["Chart.yaml → appVersion<br/>(values.yaml image.tag stays empty)"]
+    V -. "make check-version" .-> CK{"everything<br/>matches?"}
+```
+
+To release a new version: `make set-version NEW_VERSION=X.Y.Z`, add the `## X.Y.Z - YYYY-MM-DD` section to `CHANGELOG.md`, then `make check helm-lint helm-test`. `make check-version` fails if the chart's `appVersion`, an empty `image.tag` or the `CHANGELOG.md` section disagree with `VERSION`. See [CONTRIBUTING.md](../CONTRIBUTING.md) for when to bump it.
 
 Next: [developer workflow →](09-dev-workflow.md)
