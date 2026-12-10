@@ -140,6 +140,9 @@ Run `make help` (or just `make`, since `help` is the default goal) to print this
 | `make help`            | Show the list of available targets                                           |
 | `make check-deps`      | Check that every required tool (base packages, mise-pinned toolchain, Docker) is installed |
 | `make install-deps`    | Install base packages, mise, and the toolchain pinned in `mise.toml` (Docker is installed separately) |
+| `make version`         | Print the app version (`VERSION` file)                                       |
+| `make set-version`     | Write `NEW_VERSION` in the `VERSION` file and the Helm chart's `appVersion` (`make set-version NEW_VERSION=X.Y.Z`) |
+| `make check-version`   | Check that the Helm chart's `appVersion`, `image.tag` and `CHANGELOG.md` match the `VERSION` file |
 | `make run`             | Run the application locally                                                  |
 | `make build`           | Build the server binary into `bin/`                                          |
 | `make test`            | Run all tests                                                                |
@@ -149,7 +152,7 @@ Run `make help` (or just `make`, since `help` is the default goal) to print this
 | `make vet`             | Run `go vet`                                                                 |
 | `make lint`            | Run golangci-lint (config: `app/.golangci.yml`, includes the `modernize` analyzer) |
 | `make tidy`            | Tidy `go.mod`/`go.sum`                                                       |
-| `make check`           | Run formatting, vet, lint, and tests (`fmt-check` + `vet` + `lint` + `test`) |
+| `make check`           | Run the version check, formatting, vet, lint, and tests (`check-version` + `fmt-check` + `vet` + `lint` + `test`) |
 | `make docker-build`    | Build the Docker image (tagged with the `VERSION` file's version)            |
 | `make docker-up`       | Start the application via Docker Compose                                     |
 | `make docker-down`     | Stop and remove the Docker Compose services                                  |
@@ -163,8 +166,9 @@ Run `make help` (or just `make`, since `help` is the default goal) to print this
 | `make docker-push`     | Build and push a multi-arch image (linux/amd64 + linux/arm64); interactively prompts for registry username, password/token, and repository name |
 | `make kind-load`       | Load the local Docker image into the kind cluster (`KIND_CLUSTER`, default `kind-multinodes`) |
 | `make helm-sync-version` | Write the `VERSION` file's version into the Helm chart's `appVersion` (`helm/my-world-cup-app/Chart.yaml`) |
-| `make helm-lint`       | Lint the Helm chart (Helm 4)                                                 |
+| `make helm-lint`       | Check the version, then lint the Helm chart (Helm 4)                         |
 | `make helm-template`   | Render the Helm chart locally, including the optional ingress/HPA templates  |
+| `make helm-test`       | Render the Helm chart and check that the image tag is the `VERSION` file's version |
 | `make helm-docs`       | Sync `appVersion` from `VERSION`, then regenerate the Helm chart README (`helm/*/README.md`) via helm-docs |
 | `make helm-install`    | Install/upgrade the app into Kubernetes via Helm 4 (namespace: `NAMESPACE`, default app name) |
 | `make helm-uninstall`  | Uninstall the Helm release from Kubernetes                                   |
@@ -414,13 +418,14 @@ my-world-cup-app/
 ├── observability/               # Alloy, Prometheus, Loki, Tempo configs + Grafana provisioning/dashboards
 ├── scripts/
 │   ├── deps.sh                  # `make check-deps` / `make install-deps` implementation
-│   └── observability-validate.sh # `make observability-validate` implementation
+│   ├── observability-validate.sh # `make observability-validate` implementation
+│   └── version.sh               # `make version` / `set-version` / `check-version` / `helm-sync-version` implementation
 ├── mise.toml                     # pinned toolchain versions
 ├── Dockerfile
 ├── docker-compose.yml
 ├── docker-compose.observability.yml # local Grafana/Prometheus/Loki/Tempo/Jaeger/Alloy stack
 ├── Makefile
-├── VERSION                       # release version; see make helm-sync-version / docker-push
+├── VERSION                       # release version (single source of truth); see make set-version / check-version
 ├── README.md
 ├── REQUIREMENTS.md
 ├── CHANGELOG.md
