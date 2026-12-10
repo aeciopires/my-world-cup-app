@@ -59,12 +59,12 @@ The single source of truth for these versions is [`mise.toml`](mise.toml). Every
 
 | Tool | Pinned version | Used for |
 |------|----------------|----------|
-| [Go](https://go.dev/) | 1.27.4 | Building, running, and testing the app (`app/go.mod` declares `go 1.27.0`) |
-| [golangci-lint](https://golangci-lint.run/) | 2.15.0 | `make lint` / `make check` (config: [`app/.golangci.yml`](app/.golangci.yml)) |
-| [Helm](https://helm.sh/) | 4.3.2 | Linting/rendering/installing the chart. **Helm 4 is required — Helm 3 is no longer supported** (the chart fails to render with an explicit error under Helm 3) |
-| [helm-docs](https://github.com/norwoodj/helm-docs) | 1.14.2 | Regenerating `helm/my-world-cup-app/README.md` (`make helm-docs`) |
+| [Go](https://go.dev/) | 1.27.5 | Building, running, and testing the app (`app/go.mod` declares `go 1.27.0`) |
+| [golangci-lint](https://golangci-lint.run/) | 2.16.0 | `make lint` / `make check` (config: [`app/.golangci.yml`](app/.golangci.yml)) |
+| [Helm](https://helm.sh/) | 4.3.3 | Linting/rendering/installing the chart. **Helm 4 is required — Helm 3 is no longer supported** (the chart fails to render with an explicit error under Helm 3) |
+| [helm-docs](https://github.com/norwoodj/helm-docs) | 1.15.1 | Regenerating `helm/my-world-cup-app/README.md` (`make helm-docs`) |
 | [kind](https://kind.sigs.k8s.io/) | 0.33.0 | Local Kubernetes cluster for testing the chart (`make kind-load`) |
-| [kubectl](https://kubernetes.io/docs/reference/kubectl/) | 1.36.2 | Talking to the cluster (port-forwarding, inspecting pods) |
+| [kubectl](https://kubernetes.io/docs/reference/kubectl/) | 1.37.4 | Talking to the cluster (port-forwarding, inspecting pods) |
 
 ## Base packages (installed by `make install-deps`)
 
@@ -111,7 +111,7 @@ echo 'eval "$(mise activate bash)"' >> ~/.bashrc
 echo 'eval "$(mise activate zsh)"' >> ~/.zshrc
 ```
 
-Open a new terminal; inside the repository, `go version` should then print `go1.27.4`.
+Open a new terminal; inside the repository, `go version` should then print `go1.27.5`.
 
 ## Runtime requirements
 
