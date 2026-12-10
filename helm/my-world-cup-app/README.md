@@ -1,6 +1,6 @@
 # my-world-cup-app
 
-![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square)  ![Version: 2.0.0](https://img.shields.io/badge/Version-2.0.0-informational?style=flat-square)
+![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square)  ![Version: 2.0.1](https://img.shields.io/badge/Version-2.0.1-informational?style=flat-square)
 
 A Helm chart for My World Cup App, a Go web application displaying FIFA World Cup 2026 standings, knockout results, and statistics.
 
