@@ -1,20 +1,22 @@
 <!-- TOC -->
 
 - [Changelog](#changelog)
+  - [Unreleased](#unreleased)
+    - [Changed](#changed)
   - [1.4.0 - 2026-11-16](#140---2026-11-16)
     - [Added](#added)
-    - [Changed](#changed)
+    - [Changed](#changed-1)
     - [Fixed](#fixed)
   - [1.3.0 - 2026-07-11](#130---2026-07-11)
     - [Added](#added-1)
-    - [Changed](#changed-1)
+    - [Changed](#changed-2)
   - [1.2.0 - 2026-07-06](#120---2026-07-06)
     - [Added](#added-2)
-    - [Changed](#changed-2)
+    - [Changed](#changed-3)
     - [Fixed](#fixed-1)
   - [1.1.0 - 2026-07-05](#110---2026-07-05)
     - [Added](#added-3)
-    - [Changed](#changed-3)
+    - [Changed](#changed-4)
     - [Fixed](#fixed-2)
   - [1.0.0 - 2026-06-30](#100---2026-06-30)
     - [Added](#added-4)
@@ -27,6 +29,14 @@
 All notable changes to this project are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+
+## Unreleased
+
+### Changed
+
+- Go 1.27.4 -> 1.27.5 (`mise.toml`) and all Go modules (OpenTelemetry 1.48.0, `otelhttp` 0.73.0, among others).
+- Tools in `mise.toml`: golangci-lint 2.16.0, Helm 4.3.3, helm-docs 1.15.1, kubectl 1.36.2 -> 1.37.4 (same minor version as the `kindest/node` image of kind 0.33.0).
+- Observability stack: Grafana 13.4.0, Loki 3.7.11, Tempo 3.1.2 and Alloy v1.22.1.
 
 ## 1.4.0 - 2026-11-16
 

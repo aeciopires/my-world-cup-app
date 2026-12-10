@@ -112,12 +112,12 @@ Supported development platforms: **Ubuntu 22.04 / 24.04 / 26.04 (amd64)** and **
 |------|---------|--------------|--------------|
 | [Git](https://git-scm.com/downloads), [Make](https://www.gnu.org/software/make/), curl | any | `make install-deps` (apt / Xcode CLT) | Cloning, Makefile shortcuts, installing mise |
 | [mise](https://mise.jdx.dev) | latest | `make install-deps` | Installing/pinning the tools below |
-| [Go](https://go.dev/) | 1.27.4 | mise | Building/running/testing locally |
-| [golangci-lint](https://golangci-lint.run/) | 2.15.0 | mise | `make lint` / `make check` |
-| [Helm](https://helm.sh/) | **4.3.2 (Helm 4 required; Helm 3 is not supported)** | mise | Linting/rendering/installing the Helm chart |
-| [helm-docs](https://github.com/norwoodj/helm-docs) | 1.14.2 | mise | Regenerating `helm/my-world-cup-app/README.md` |
+| [Go](https://go.dev/) | 1.27.5 | mise | Building/running/testing locally |
+| [golangci-lint](https://golangci-lint.run/) | 2.16.0 | mise | `make lint` / `make check` |
+| [Helm](https://helm.sh/) | **4.3.3 (Helm 4 required; Helm 3 is not supported)** | mise | Linting/rendering/installing the Helm chart |
+| [helm-docs](https://github.com/norwoodj/helm-docs) | 1.15.1 | mise | Regenerating `helm/my-world-cup-app/README.md` |
 | [kind](https://kind.sigs.k8s.io/) | 0.33.0 | mise | Local Kubernetes cluster (`make kind-load`) |
-| [kubectl](https://kubernetes.io/docs/reference/kubectl/) | 1.36.2 | mise | Interacting with the cluster |
+| [kubectl](https://kubernetes.io/docs/reference/kubectl/) | 1.37.4 | mise | Interacting with the cluster |
 | [Docker](https://docs.docker.com/get-docker/) | 24+ | **you** (see REQUIREMENTS.md) | Building/running the container image |
 | [Docker Compose](https://docs.docker.com/compose/install/) | v2 (plugin) | **you** | `make docker-up` / `docker-down` / `docker-logs` |
 | [Docker Buildx](https://docs.docker.com/build/concepts/overview/#install-buildx) | v0.10+ | **you** | `make docker-build-multiarch`, `make docker-push` |
